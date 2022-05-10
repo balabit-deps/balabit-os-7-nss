@@ -1,3 +1,16 @@
+nss (2:3.35-2ubuntu2.14) bionic-security; urgency=medium
+
+  * SECURITY UPDATE: Denial of service through ChangeCipherSpec
+    - debian/patches/CVE-2020-25648-1.patch: reject CCS when 
+      compatibility is not specify or if many CCS in a row in
+      nss/lib/ssl/ssl3con.c and nss/lib/ssl/sslimpl.h.
+    - debian/patches/CVE-2020-25648-2.patch: reject multiple CCS
+      packages but allow the first one in 
+      nss/lib/ssl/ssl3con.c and nss/lib/ssl/sslimpl.h.
+    - CVE-2020-25648
+
+ -- David Fernandez Gonzalez <david.fernandezgonzalez@canonical.com>  Tue, 10 May 2022 13:49:35 +0200
+
 nss (2:3.35-2ubuntu2.13) bionic-security; urgency=medium
 
   * SECURITY UPDATE: heap overflow when verifying DSA/RSA-PSS DER-encoded
